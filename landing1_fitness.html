@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON BODY — Персональный тренер</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --red: #e63022;
+    --red2: #ff4433;
+    --white: #f5f0eb;
+    --gray: #1a1a1a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--red);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1px solid var(--red);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    mix-blend-mode: difference;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 34px;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+  .nav-links {
+    display: flex; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-left {
+    background: var(--red);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+    animation: slideLeft 1s cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+  @keyframes slideLeft {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+
+  .hero-left::before {
+    content: 'IRON';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 280px;
+    color: rgba(0,0,0,0.1);
+    position: absolute;
+    top: -40px; left: -20px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .hero-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px;
+    line-height: 0.85;
+    color: var(--black);
+    opacity: 0.15;
+    position: absolute;
+    bottom: 40px; right: -10px;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--black);
+    opacity: 0.6;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 130px;
+    line-height: 0.9;
+    color: var(--black);
+    z-index: 1;
+  }
+
+  .hero-right {
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    animation: slideRight 1s cubic-bezier(0.76, 0, 0.24, 1) 0.2s both;
+  }
+  @keyframes slideRight {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    line-height: 1.8;
+    opacity: 0.6;
+    max-width: 380px;
+    margin-bottom: 48px;
+  }
+
+  .stats-row {
+    display: flex; gap: 48px;
+    margin-bottom: 56px;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--red);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-top: 4px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--red);
+    color: var(--black);
+    padding: 18px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--black);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+  }
+  .btn-primary:hover::after { transform: scaleX(1); }
+  .btn-primary:hover { color: var(--white); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.4;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: var(--white);
+    animation: scrollAnim 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollAnim {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.3); opacity: 0.3; }
+  }
+
+  /* SECTION: PROGRAMS */
+  .section {
+    padding: 120px 60px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 96px;
+    line-height: 0.95;
+    margin-bottom: 60px;
+  }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .program-card {
+    background: var(--gray);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    border-top: 2px solid transparent;
+  }
+  .program-card:hover {
+    border-top-color: var(--red);
+    transform: translateY(-4px);
+  }
+  .program-card::before {
+    content: attr(data-num);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: rgba(255,255,255,0.03);
+    position: absolute;
+    top: -10px; right: 20px;
+  }
+  .program-icon {
+    font-size: 40px;
+    margin-bottom: 24px;
+  }
+  .program-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .program-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    opacity: 0.5;
+  }
+  .program-price {
+    margin-top: 32px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--red);
+  }
+  .program-price span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    opacity: 0.5;
+    font-weight: 400;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    background: var(--red);
+    padding: 24px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
+    gap: 0;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--black);
+    padding: 0 40px;
+    letter-spacing: 3px;
+  }
+  .marquee-dot {
+    color: var(--black);
+    opacity: 0.3;
+    font-size: 24px;
+    align-self: center;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--gray); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .testi-card {
+    background: var(--black);
+    padding: 48px;
+    position: relative;
+  }
+  .testi-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--red);
+    line-height: 0.6;
+    margin-bottom: 24px;
+  }
+  .testi-text {
+    font-size: 15px;
+    line-height: 1.8;
+    opacity: 0.7;
+    margin-bottom: 32px;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .testi-avatar {
+    width: 48px; height: 48px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--black);
+  }
+  .testi-name {
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .testi-role {
+    font-size: 12px;
+    opacity: 0.4;
+    letter-spacing: 1px;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--red);
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+  }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 110px;
+    line-height: 0.9;
+    color: var(--black);
+  }
+  .cta-right { }
+  .cta-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--black);
+    opacity: 0.7;
+    margin-bottom: 40px;
+  }
+  .btn-dark {
+    display: inline-block;
+    background: var(--black);
+    color: var(--white);
+    padding: 20px 48px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: background 0.3s;
+  }
+  .btn-dark:hover { background: var(--gray); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    letter-spacing: 4px;
+  }
+  .footer-copy {
+    font-size: 12px;
+    opacity: 0.3;
+    letter-spacing: 1px;
+  }
+  .footer-links {
+    display: flex; gap: 32px;
+    list-style: none;
+  }
+  .footer-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 12px;
+    opacity: 0.4;
+    letter-spacing: 1px;
+    transition: opacity 0.2s;
+  }
+  .footer-links a:hover { opacity: 1; }
+
+  /* Animations */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="logo">Iron Body</div>
+  <ul class="nav-links">
+    <li><a href="#programs">Программы</a></li>
+    <li><a href="#results">Результаты</a></li>
+    <li><a href="#contact">Контакт</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Персональный тренер · Москва</div>
+    <h1 class="hero-title">Твоё<br>тело —<br>твоё<br>оружие</h1>
+  </div>
+  <div class="hero-right">
+    <p class="hero-subtitle">Индивидуальные программы тренировок и питания. Реальный результат за 90 дней или возврат денег.</p>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">847</div>
+        <div class="stat-label">Клиентов</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Лет опыта</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">97%</div>
+        <div class="stat-label">Довольны</div>
+      </div>
+    </div>
+    <a href="#contact" class="btn-primary"><span>Начать сейчас</span><span>→</span></a>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">СИЛОВЫЕ ТРЕНИРОВКИ</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">ПОХУДЕНИЕ</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">НАБОР МАССЫ</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">ОНЛАЙН ТРЕНЕР</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">ПЛАН ПИТАНИЯ</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">СИЛОВЫЕ ТРЕНИРОВКИ</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">ПОХУДЕНИЕ</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">НАБОР МАССЫ</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">ОНЛАЙН ТРЕНЕР</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">ПЛАН ПИТАНИЯ</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<section class="section" id="programs">
+  <div class="section-label">Что предлагаю</div>
+  <h2 class="section-title fade-up">Программы<br>тренировок</h2>
+  <div class="programs-grid">
+    <div class="program-card fade-up" data-num="01">
+      <div class="program-icon">⚡</div>
+      <div class="program-name">Старт</div>
+      <div class="program-desc">Для новичков. Базовые упражнения, постановка техники, первые результаты уже через месяц.</div>
+      <div class="program-price">4 900 <span>₽/мес</span></div>
+    </div>
+    <div class="program-card fade-up" data-num="02">
+      <div class="program-icon">🔥</div>
+      <div class="program-name">Интенсив</div>
+      <div class="program-desc">Продвинутый уровень. Сплит-программа, детальный план питания, еженедельный контроль.</div>
+      <div class="program-price">8 900 <span>₽/мес</span></div>
+    </div>
+    <div class="program-card fade-up" data-num="03">
+      <div class="program-icon">👑</div>
+      <div class="program-name">VIP</div>
+      <div class="program-desc">Индивидуальный подход. Онлайн-сессии, корректировка в реальном времени, поддержка 24/7.</div>
+      <div class="program-price">18 900 <span>₽/мес</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section testimonials" id="results">
+  <div class="section-label">Отзывы</div>
+  <h2 class="section-title fade-up">Говорят<br>клиенты</h2>
+  <div class="testimonials-grid">
+    <div class="testi-card fade-up">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Минус 12 кг за 3 месяца без изнурительных диет. Тренировки стали частью жизни, а не пыткой. Рекомендую всем кто хочет реальных изменений.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">АМ</div>
+        <div>
+          <div class="testi-name">Анастасия М.</div>
+          <div class="testi-role">Менеджер, 31 год</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Работаю удалённо, всё время сидел — спина болела, ничего не мог. За 4 месяца набрал 8 кг мышц, забыл про боли. Это реально работает.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">ДК</div>
+        <div>
+          <div class="testi-name">Дмитрий К.</div>
+          <div class="testi-role">Разработчик, 27 лет</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="cta-title">Готов<br>начать?</div>
+  <div class="cta-right">
+    <p class="cta-text">Бесплатная консультация 20 минут. Расскажу что подходит именно тебе и составлю план на первый месяц.</p>
+    <a href="https://t.me/yourhandle" class="btn-dark">Написать в Telegram</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Iron Body</div>
+  <ul class="footer-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Telegram</a></li>
+    <li><a href="#">Kwork</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Iron Body</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX - 6 + 'px';
+    cursor.style.top = mouseY - 6 + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX - 20 + 'px';
+    ring.style.top = ringY - 20 + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
